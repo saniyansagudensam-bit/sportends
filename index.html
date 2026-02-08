@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam ❤️</title>
+
+<style>
+:root {
+  --pink:#ffe6ea;
+  --deep:#e63946;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 💌 Card */
+.card {
+  width: min(92%, 380px);
+  background: #fff;
+  border-radius: 20px;
+  padding: 26px 22px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0,0,0,.15);
+  z-index: 2;
+}
+
+h1 {
+  margin: 0 0 12px;
+  color: var(--deep);
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  outline: none;
+}
+
+button {
+  margin-top: 12px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: none;
+  background: var(--deep);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #f3a3aa;
+  cursor: not-allowed;
+}
+
+.next {
+  background: transparent;
+  color: var(--deep);
+  font-size: 1.8rem;
+}
+
+.buttons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+
+.choice {
+  width: 110px;
+}
+
+.no {
+  background: #555;
+  position: relative;
+}
+
+/* ⏳ Loader */
+.loader {
+  width: 32px;
+  height: 32px;
+  border: 4px solid #ddd;
+  border-top: 4px solid var(--deep);
+  border-radius: 50%;
+  margin: 16px auto;
+  animation: load 1s linear infinite;
+}
+@keyframes load { 100% { transform: rotate(360deg); } }
+
+/* ❤️ Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  animation: float linear forwards;
+  pointer-events: none;
+}
+@keyframes float {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+/* SVG Watermark (Hidden initially) */
+.watermark-arch {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  display: none; /* hidden at first */
+}
+</style>
+</head>
+
+<body>
+
+<!-- 💕 U-Shaped Watermark SVG -->
+<svg class="watermark-arch" viewBox="0 0 500 150" preserveAspectRatio="xMidYMin meet">
+  <defs>
+    <path id="u-curve" d="M20,100 C150,0 350,0 480,100" />
+  </defs>
+  <text font-size="32" font-weight="700" fill="rgba(230,57,70,0.12)" text-anchor="middle">
+    <textPath xlink:href="#u-curve" startOffset="50%">
+      HAPPY PROPOSE DAY
+    </textPath>
+  </text>
+</svg>
+
+<!-- 💌 App -->
+<div class="card" id="app"></div>
+
+<script>
+const app = document.getElementById("app");
+
+/* ❤️ Floating hearts function (call after signup) */
+function startHearts() {
+  setInterval(() => {
+    for (let i = 0; i < 2; i++) {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = "❤️";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = 14 + Math.random() * 24 + "px";
+      h.style.animationDuration = 6 + Math.random() * 6 + "s";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 12000);
+    }
+  }, 350);
+}
+
+/* 📝 Signup */
+function signup() {
+  app.innerHTML = `
+    <h1>Create Account</h1>
+    <input id="email" placeholder="Email">
+    <input id="pass" type="password" placeholder="Password">
+    <button id="btn" disabled>Sign Up</button>
+    <p id="warn" style="color:#e63946;display:none">Enter both fields ❤️</p>
+  `;
+  const btn = document.getElementById("btn");
+  app.oninput = () => {
+    btn.disabled = !(email.value && pass.value);
+  };
+  btn.onclick = () => {
+    // Show watermark
+    document.querySelector(".watermark-arch").style.display = "block";
+    // Start floating hearts
+    startHearts();
+
+    // Show welcome message
+    app.innerHTML = `
+      <h1>Welcome dear❤️</h1>
+      <p>You are already logged in to<br><b>My Heart</b><br>and cannot be signed out.</p>
+    `;
+    setTimeout(story, 2200);
+  };
+}
+
+/* 💬 Story */
+const thoughts = [
+  "From the moment you came into my life, everything felt warmer and brighter",
+
+"Your smile has a way of making even my hardest days feel easy",
+
+"Every little moment with you is something my heart wants to keep forever",
+
+"I don’t need perfect days, as long as I have you by my side",
+
+"You are my favorite thought, my safest place, and my biggest happiness",
+
+"With you, love feels natural, peaceful, and beautifully real",
+
+"I promise to choose you, care for you, and stand with you always",
+
+"So today, I ask you—will you be mine forever? 💍❤️"
+];
+let i = 0;
+
+function story() {
+  app.innerHTML = `
+    <p>${thoughts[i]}</p>
+    <button class="next">→</button>
+  `;
+  document.querySelector(".next").onclick = () => {
+    i++;
+    i < thoughts.length ? story() : finalQ();
+  };
+}
+
+/* 💍 Final Question */
+function finalQ() {
+  app.innerHTML = `
+    <p style="font-size:1.3rem;font-weight:600">Will you be mine forever?</p>
+    <div class="buttons">
+      <button class="choice yes" onclick="yes()">YES</button>
+      <button class="choice no" id="no">NO</button>
+    </div>
+  `;
+  const no = document.getElementById("no");
+  no.onmouseenter = () => {
+    no.style.left = Math.random() * 60 - 30 + "px";
+  };
+  no.onclick = () => {
+    app.innerHTML = `
+      <p>Please wait…</p>
+      <div class="loader"></div>
+      <p>Thinking deeply 💭</p>
+    `;
+    setTimeout(() => {
+      app.innerHTML = "<p>No is not acceptable❤️</p>";
+    }, 2000);
+    setTimeout(finalQ, 4200);
+  };
+}
+
+function yes() {
+  app.innerHTML = "<h1>Forever Starts Here.........Love You dear❤️</h1>";
+}
+
+/* 🚀 Start */
+signup();
+</script>
+
+</body>
+</html>
